@@ -4,6 +4,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowRight, BookOpen, Check, ChevronDown, Sparkles } from 'lucide-react';
 
 import { curriculum } from '@/data/curriculum';
+import { durations, grades, isLessonComplete } from '@/lib/lesson';
 import { useWorkspace } from '@/context/useWorkspace';
 import { Button } from '@/components/ui';
 
@@ -62,8 +63,7 @@ export default function LessonDetailsForm() {
 
   async function handleSubmit(event) {
     event.preventDefault();
-    if (!selection.grade || !selection.subject || !selection.topic ||
-      !selection.subtopics.length || !selection.duration) return;
+    if (!isLessonComplete(selection)) return;
 
     setGenerating(true);
     const outline = await generateOutline(selection);
@@ -89,7 +89,7 @@ export default function LessonDetailsForm() {
             <span className={styles.step}>01</span>Choose your class
           </legend>
           <div className={styles.grades}>
-            {['9', '10'].map((grade) => (
+            {grades.map((grade) => (
               <label
                 className={`${styles.grade} ${selection.grade === grade ? styles.gradeSelected : ''}`}
                 key={grade}
@@ -205,7 +205,7 @@ export default function LessonDetailsForm() {
               <option value="" disabled>
                 Select a duration
               </option>
-              {['30', '40', '45', '60'].map((duration) => (
+              {durations.map((duration) => (
                 <option value={duration} key={duration}>
                   {duration} minutes
                 </option>

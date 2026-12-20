@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Copy, Trash2 } from 'lucide-react';
 
+import { selectionFromOutline } from '@/lib/lesson';
 import { useWorkspace } from '@/context/useWorkspace';
 import { formatDate } from '@/lib/format';
 import OutlineDocument from '@/components/outlines/OutlineDocument';
@@ -33,14 +34,7 @@ export default function OutlinePage() {
     else setConfirmDelete(false);
   }
 
-  const selection = {
-    grade: outline.grade,
-    subject: outline.subject,
-    topic: outline.title,
-    subtopics: outline.subtopics,
-    duration: String(outline.duration),
-    instructions: outline.instructions || '',
-  };
+  const selection = selectionFromOutline(outline);
 
   return (
     <>

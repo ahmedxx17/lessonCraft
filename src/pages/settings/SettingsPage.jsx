@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { BookOpen, Check, Save, UserRound } from 'lucide-react';
 
+import { durations, grades } from '@/lib/lesson';
 import { useWorkspace } from '@/context/useWorkspace';
 import { subjects } from '@/data/curriculum';
 import { getInitials } from '@/lib/format';
@@ -140,8 +141,9 @@ export default function SettingsPage() {
                   onChange={handleChange}
                 >
                   <option value="">Select a class</option>
-                  <option value="9">Grade 9</option>
-                  <option value="10">Grade 10</option>
+                  {grades.map((grade) => (
+                    <option value={grade} key={grade}>Grade {grade}</option>
+                  ))}
                 </select>
               </div>
               <div className={styles.field}>
@@ -153,7 +155,7 @@ export default function SettingsPage() {
                   onChange={handleChange}
                 >
                   <option value="">Select a duration</option>
-                  {['30', '40', '45', '60'].map((duration) => (
+                  {durations.map((duration) => (
                     <option value={duration} key={duration}>
                       {duration} minutes
                     </option>
