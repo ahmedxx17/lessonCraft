@@ -1,75 +1,26 @@
-import { useState } from 'react';
+import { ArrowRight, BookOpen, ChevronDown, Sparkles } from 'lucide-react';
 
-import { useLocation, useNavigate } from 'react-router-dom';
-import { ArrowRight, BookOpen, Check, ChevronDown, Sparkles } from 'lucide-react';
-
-import { curriculum } from '@/data/curriculum';
-import { durations, grades, isLessonComplete } from '@/lib/lesson';
-import { useWorkspace } from '@/context/useWorkspace';
 import { Button } from '@/components/ui';
+import { durations, isLessonComplete } from '@/lib/lesson';
+import { useLessonForm } from './useLessonForm';
+import GradeSelector from './GradeSelector';
+import SubtopicSelector from './SubtopicSelector';
 
 import styles from './CreateOutlinePage.module.css';
 
 export default function LessonDetailsForm() {
-  const { profile, generateOutline } = useWorkspace();
-  const { state } = useLocation();
-  const navigate = useNavigate();
-  const [generating, setGenerating] = useState(false);
-  const [selection, setSelection] = useState(() => {
-    if (state && state.selection) return state.selection;
-    return {
-      grade: profile.grade,
-      subject: profile.subject,
-      topic: '',
-      subtopics: [],
-      duration: profile.duration,
-      instructions: '',
-    };
-  });
-  const gradeSubjects = curriculum[selection.grade] || {};
-  const availableSubjects = Object.keys(gradeSubjects);
-  const subjectTopics = gradeSubjects[selection.subject] || {};
-  const availableTopics = Object.keys(subjectTopics);
-  const availableSubtopics = subjectTopics[selection.topic] || [];
-  const allSelected = selection.subtopics.length === availableSubtopics.length;
-
-  function updateSelection(key, value) {
-    // Copy the form state, update one field, and clear choices that depend on it.
-    setSelection((current) => {
-      const next = { ...current, [key]: value };
-      if (key === 'grade') next.subject = '';
-      if (key === 'grade' || key === 'subject') next.topic = '';
-      if (key === 'grade' || key === 'subject' || key === 'topic') next.subtopics = [];
-      return next;
-    });
-  }
-
-  function toggleSubtopic(subtopic) {
-    if (selection.subtopics.includes(subtopic)) {
-      const remainingSubtopics = selection.subtopics.filter((item) => item !== subtopic);
-      updateSelection('subtopics', remainingSubtopics);
-    } else {
-      updateSelection('subtopics', [...selection.subtopics, subtopic]);
-    }
-  }
-
-  function toggleAllSubtopics() {
-    if (allSelected) {
-      updateSelection('subtopics', []);
-    } else {
-      updateSelection('subtopics', [...availableSubtopics]);
-    }
-  }
-
-  async function handleSubmit(event) {
-    event.preventDefault();
-    if (!isLessonComplete(selection)) return;
-
-    setGenerating(true);
-    const outline = await generateOutline(selection);
-    setGenerating(false);
-    if (outline) navigate(`/outlines/${outline.id}`);
-  }
+  const {
+    selection,
+    generating,
+    availableSubjects,
+    availableTopics,
+    availableSubtopics,
+    allSelected,
+    updateSelection,
+    toggleSubtopic,
+    toggleAllSubtopics,
+    handleSubmit,
+  } = useLessonForm();
 
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
@@ -84,31 +35,7 @@ export default function LessonDetailsForm() {
       </div>
       <fieldset className={styles.fields}>
         <legend className={styles.srOnly}>Lesson details</legend>
-        <fieldset className={styles.gradeGroup}>
-          <legend>
-            <span className={styles.step}>01</span>Choose your class
-          </legend>
-          <div className={styles.grades}>
-            {grades.map((grade) => (
-              <label
-                className={`${styles.grade} ${selection.grade === grade ? styles.gradeSelected : ''}`}
-                key={grade}
-              >
-                <input
-                  type="radio"
-                  name="grade"
-                  value={grade}
-                  checked={selection.grade === grade}
-                  onChange={() => updateSelection('grade', grade)}
-                />
-                <span>
-                  Grade <strong>{grade}</strong>
-                </span>
-                {selection.grade === grade && <Check size={15} />}
-              </label>
-            ))}
-          </div>
-        </fieldset>
+        <GradeSelector selection={selection} updateSelection={updateSelection} />
         <div className={styles.field}>
           <label htmlFor="subject">
             <span className={styles.step}>02</span>Select a subject
@@ -153,47 +80,13 @@ export default function LessonDetailsForm() {
             <ChevronDown size={15} />
           </div>
         </div>
-        <fieldset className={styles.subtopics}>
-          <legend>
-            <span className={styles.step}>04</span>Choose your subtopics
-            {selection.subtopics.length > 0 && (
-              <span className={styles.selectedCount}>{selection.subtopics.length}</span>
-            )}
-          </legend>
-          {availableSubtopics.length ? (
-            <>
-              <div className={styles.selectAll}>
-                <span>What would you like to cover?</span>
-                <button type="button" onClick={toggleAllSubtopics}>
-                  {allSelected ? 'Clear all' : 'Select all'}
-                </button>
-              </div>
-              <div className={styles.checkboxes}>
-                {availableSubtopics.map((subtopic) => (
-                  <label
-                    key={subtopic}
-                    className={
-                      selection.subtopics.includes(subtopic)
-                        ? styles.selectedSubtopic
-                        : ''
-                    }
-                  >
-                    <input
-                      type="checkbox"
-                      checked={selection.subtopics.includes(subtopic)}
-                      onChange={() => toggleSubtopic(subtopic)}
-                    />
-                    <span>{subtopic}</span>
-                  </label>
-                ))}
-              </div>
-            </>
-          ) : (
-            <p className={styles.subtopicPlaceholder}>
-              Choose a topic to see its subtopics.
-            </p>
-          )}
-        </fieldset>
+        <SubtopicSelector
+          selection={selection}
+          availableSubtopics={availableSubtopics}
+          allSelected={allSelected}
+          toggleSubtopic={toggleSubtopic}
+          toggleAllSubtopics={toggleAllSubtopics}
+        />
         <div className={styles.field}>
           <label htmlFor="duration">Lesson duration</label>
           <div className={styles.selectWrap}>
@@ -234,8 +127,7 @@ export default function LessonDetailsForm() {
         <Button
           type="submit"
           className={styles.generateButton}
-          disabled={generating || !selection.grade || !selection.subject ||
-            !selection.topic || !selection.subtopics.length || !selection.duration}
+          disabled={generating || !isLessonComplete(selection)}
           descriptionId="generation-note"
         >
           <Sparkles size={16} />
