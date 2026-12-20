@@ -3,13 +3,10 @@ import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Copy, Trash2 } from 'lucide-react';
 
-import { useWorkspace } from '../../context/useWorkspace';
-import { formatDate } from '../../lib/format';
-import OutlineDocument from '../../components/outlines/OutlineDocument';
-import Button from '../../components/ui/Button';
-import EmptyState from '../../components/ui/EmptyState';
-import Modal from '../../components/ui/Modal';
-import PageHeading from '../../components/ui/PageHeading';
+import { useWorkspace } from '@/context/useWorkspace';
+import { formatDate } from '@/lib/format';
+import OutlineDocument from '@/components/outlines/OutlineDocument';
+import { Button, EmptyState, Modal, PageHeading } from '@/components/ui';
 
 import styles from './OutlinePage.module.css';
 

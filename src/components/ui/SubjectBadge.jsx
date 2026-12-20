@@ -1,4 +1,4 @@
-import { subjectColors } from '../../data/curriculum';
+import { subjectColors } from '@/data/curriculum';
 
 import styles from './SubjectBadge.module.css';
 

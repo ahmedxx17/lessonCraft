@@ -1,6 +1,6 @@
 import { Clock3, GraduationCap } from 'lucide-react';
 
-import SubjectBadge from '../ui/SubjectBadge';
+import { SubjectBadge } from '@/components/ui';
 
 import styles from './OutlineDocument.module.css';
 

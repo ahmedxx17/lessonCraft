@@ -1,5 +1,5 @@
 ﻿import { ArrowRight, BookOpen, FileText, Sparkles } from 'lucide-react';
-import PageHeading from '../../components/ui/PageHeading';
+import { PageHeading } from '@/components/ui';
 import LessonDetailsForm from './LessonDetailsForm';
 import styles from './CreateOutlinePage.module.css';
 

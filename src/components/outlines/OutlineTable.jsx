@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, FileText } from 'lucide-react';
 
-import { formatDate } from '../../lib/format';
-import SubjectBadge from '../ui/SubjectBadge';
+import { formatDate } from '@/lib/format';
+import { SubjectBadge } from '@/components/ui';
 
 import styles from './OutlineTable.module.css';
 

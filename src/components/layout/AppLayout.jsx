@@ -16,10 +16,9 @@ import {
   X,
 } from 'lucide-react';
 
-import { useWorkspace } from '../../context/useWorkspace';
-import { getInitials } from '../../lib/format';
-import Button from '../ui/Button';
-import Modal from '../ui/Modal';
+import { useWorkspace } from '@/context/useWorkspace';
+import { getInitials } from '@/lib/format';
+import { Button, Modal } from '@/components/ui';
 
 import styles from './AppLayout.module.css';
 

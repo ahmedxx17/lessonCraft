@@ -3,9 +3,9 @@ import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowRight, BookOpen, Check, ChevronDown, Sparkles } from 'lucide-react';
 
-import { curriculum } from '../../data/curriculum';
-import { useWorkspace } from '../../context/useWorkspace';
-import Button from '../../components/ui/Button';
+import { curriculum } from '@/data/curriculum';
+import { useWorkspace } from '@/context/useWorkspace';
+import { Button } from '@/components/ui';
 
 import styles from './CreateOutlinePage.module.css';
 
