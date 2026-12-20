@@ -7,7 +7,8 @@ import { selectionFromOutline } from '@/lib/lesson';
 import { useWorkspace } from '@/context/useWorkspace';
 import { formatDate } from '@/lib/format';
 import OutlineDocument from '@/components/outlines/OutlineDocument';
-import { Button, EmptyState, Modal, PageHeading } from '@/components/ui';
+import { Button, EmptyState, PageHeading } from '@/components/ui';
+import DeleteOutlineModal from './DeleteOutlineModal';
 
 import styles from './OutlinePage.module.css';
 
@@ -79,20 +80,11 @@ export default function OutlinePage() {
         </aside>
       </div>
       {confirmDelete && (
-        <Modal title="Remove this outline?" onClose={() => setConfirmDelete(false)}>
-          <p className={styles.confirmText}>
-            “{outline.title}” will be removed from your saved outlines in this browser.
-          </p>
-          <div className={styles.confirmActions}>
-            <Button variant="secondary" onClick={() => setConfirmDelete(false)}>
-              Keep outline
-            </Button>
-            <Button variant="danger" onClick={handleDelete}>
-              <Trash2 size={14} />
-              Delete outline
-            </Button>
-          </div>
-        </Modal>
+        <DeleteOutlineModal
+          outline={outline}
+          setConfirmDelete={setConfirmDelete}
+          handleDelete={handleDelete}
+        />
       )}
     </>
   );
