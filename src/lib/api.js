@@ -34,9 +34,6 @@ async function request(path, { method = 'GET', body } = {}, refreshCsrf = true) 
 }
 
 export const api = {
-  initialize() {
-    return request('/api/auth/csrf').then(() => request('/api/workspace'));
-  },
   request,
   clearCsrf() {
     csrfToken = '';

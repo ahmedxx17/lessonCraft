@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 
-import { api } from '@/lib/api';
+import { authService } from '@/lib/authService';
+import { workspaceService } from '@/lib/workspaceService';
 import { WorkspaceContext } from './WorkspaceContext';
 
 const defaultProfile = {
@@ -26,17 +27,21 @@ export function WorkspaceProvider({ children }) {
     setOutlines(workspace.outlines);
   }
 
+  function resetWorkspace() {
+    setOutlines([]);
+    setUser(null);
+    setProfile(defaultProfile);
+  }
+
   async function loadWorkspace() {
     setStatus('loading');
     setConnectionError('');
     try {
-      const workspace = await api.initialize();
+      const workspace = await workspaceService.initialize();
       setWorkspace(workspace);
       setStatus('authenticated');
     } catch (error) {
-      setOutlines([]);
-      setUser(null);
-      setProfile(defaultProfile);
+      resetWorkspace();
       if (error.status === 401) {
         setStatus('unauthenticated');
       } else {
@@ -52,8 +57,8 @@ export function WorkspaceProvider({ children }) {
 
   async function authenticate(action, credentials) {
     try {
-      await api.request(`/api/auth/${action}`, { method: 'POST', body: credentials });
-      const workspace = await api.request('/api/workspace');
+      await authService.authenticate(action, credentials);
+      const workspace = await workspaceService.load();
       setWorkspace(workspace);
       setStatus('authenticated');
       setConnectionError('');
@@ -65,11 +70,8 @@ export function WorkspaceProvider({ children }) {
 
   async function logout() {
     try {
-      await api.request('/api/auth/logout', { method: 'POST' });
-      api.clearCsrf();
-      setOutlines([]);
-      setProfile(defaultProfile);
-      setUser(null);
+      await authService.logout();
+      resetWorkspace();
       setStatus('unauthenticated');
       setToast('You have signed out.');
       return true;
@@ -85,7 +87,7 @@ export function WorkspaceProvider({ children }) {
 
   async function deleteOutline(id) {
     try {
-      await api.request(`/api/outlines/${encodeURIComponent(id)}`, { method: 'DELETE' });
+      await workspaceService.deleteOutline(id);
       setOutlines((current) => current.filter((outline) => outline.id !== id));
       setToast('Outline removed from your library.');
       return true;
@@ -96,15 +98,8 @@ export function WorkspaceProvider({ children }) {
   }
 
   async function updateProfile(next) {
-    const body = {
-      name: next.name,
-      school: next.school,
-      subject: next.subject,
-      grade: next.grade,
-      duration: next.duration,
-    };
     try {
-      const result = await api.request('/api/profile', { method: 'PUT', body });
+      const result = await workspaceService.updateProfile(next);
       setProfile((current) => ({ ...current, ...result.profile }));
       setToast('Your preferences have been saved.');
       return true;
@@ -116,7 +111,7 @@ export function WorkspaceProvider({ children }) {
 
   async function generateOutline(selection) {
     try {
-      const result = await api.request('/api/generate', { method: 'POST', body: selection });
+      const result = await workspaceService.generateOutline(selection);
       setOutlines((current) => [result.outline, ...current]);
       return result.outline;
     } catch (error) {
