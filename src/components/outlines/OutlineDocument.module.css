@@ -1,0 +1,175 @@
+.document {
+  overflow: hidden;
+  padding: 40px 44px 24px;
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+.header {
+  padding-bottom: 25px;
+  border-bottom: 1px solid var(--color-border);
+}
+.eyebrow {
+  margin-bottom: 15px;
+  color: #929b86;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+.header h2 {
+  color: #344a30;
+  font-family: var(--font-heading);
+  font-size: 33px;
+  font-weight: 500;
+  letter-spacing: -0.8px;
+  line-height: 1.35;
+}
+.meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 18px;
+}
+.meta > span:not(:first-child) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #87917b;
+  font-size: 11px;
+}
+.sampleNote {
+  margin-top: 16px;
+  color: #9a9e90;
+  font-size: 9px;
+}
+.section {
+  padding-block: 25px;
+  border-bottom: 1px solid #eef0e8;
+}
+.section h3 {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 15px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.section h3 > span {
+  color: #a7b39a;
+  font-size: 10px;
+  font-weight: 400;
+}
+.section p,
+.section li,
+.teacherNotes p {
+  color: #7a8273;
+  font-size: 12px;
+  line-height: 1.9;
+}
+.intro {
+  margin-bottom: 8px;
+}
+.section ul,
+.section ol {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 18px;
+}
+.section li {
+  padding-left: 4px;
+}
+.section li::marker {
+  color: #9bae8b;
+}
+.materials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.materials > span {
+  padding: 7px 11px;
+  color: #808a75;
+  background: #f5f7f0;
+  border-radius: 4px;
+  font-size: 10px;
+}
+.timeline {
+  display: grid;
+  gap: 24px;
+  margin-top: 22px;
+}
+.step {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 11px;
+}
+.stepNumber {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  color: #6e8460;
+  background: #eef3e7;
+  border-radius: 50%;
+  font-size: 9px;
+}
+.stepTitle {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 15px;
+}
+.stepTitle h4 {
+  margin: 3px 0 9px;
+  font-size: 12px;
+  font-weight: 550;
+}
+.stepTitle > span {
+  flex-shrink: 0;
+  color: #97a08b;
+  font-size: 9px;
+}
+.teacherNotes {
+  margin-top: 24px;
+  padding: 18px;
+  background: #f7f7ef;
+  border-radius: 6px;
+}
+.teacherNotes h3 {
+  margin-bottom: 8px;
+  color: #8b845f;
+  font-size: 12px;
+  font-weight: 550;
+}
+.teacherNotes p {
+  white-space: pre-wrap;
+}
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 26px;
+  color: #a3aa99;
+  font-size: 8px;
+}
+.footer > span:last-child {
+  color: #7e8f6f;
+  font-family: var(--font-heading);
+  font-size: 13px;
+}
+@media (max-width: 560px) {
+  .document {
+    padding: 26px 20px 20px;
+  }
+  .header h2 {
+    font-size: 27px;
+  }
+  .meta {
+    gap: 12px;
+  }
+  .footer {
+    font-size: 7px;
+  }
+}

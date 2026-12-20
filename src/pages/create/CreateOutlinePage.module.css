@@ -1,0 +1,350 @@
+.builder {
+  display: grid;
+  grid-template-columns: 0.85fr 1.2fr;
+  align-items: start;
+  gap: 26px;
+}
+.form {
+  overflow: hidden;
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+.formHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 23px 25px;
+  border-bottom: 1px solid var(--color-border);
+}
+.formHeaderIcon {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  color: #7b906a;
+  background: #f1f5e9;
+  border-radius: 9px;
+}
+.formHeader h2 {
+  font-size: 14px;
+  font-weight: 550;
+}
+.formHeader p {
+  margin-top: 5px;
+  color: #969d8e;
+  font-size: 10px;
+}
+.fields {
+  display: grid;
+  gap: 27px;
+  min-width: 0;
+  margin: 0;
+  padding: 27px 25px;
+  border: 0;
+}
+.field {
+  display: grid;
+  gap: 11px;
+}
+.field > label,
+.gradeGroup > legend,
+.subtopics > legend {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 0;
+  font-size: 12px;
+  font-weight: 550;
+}
+.step {
+  color: #a3ae95;
+  font-size: 9px;
+  font-weight: 400;
+}
+.gradeGroup,
+.subtopics {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.gradeGroup legend {
+  margin-bottom: 13px;
+}
+.grades {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+}
+.grade {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  padding: 13px 16px;
+  color: #7f8776;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  cursor: pointer;
+}
+.grade input {
+  position: absolute;
+  opacity: 0;
+}
+.grade:focus-within {
+  outline: 3px solid #8ca777;
+  outline-offset: 3px;
+}
+.grade span {
+  font-size: 12px;
+}
+.grade strong {
+  margin-left: 5px;
+  font-size: 16px;
+  font-weight: 550;
+}
+.gradeSelected {
+  color: var(--color-primary);
+  background: #f1f5eb;
+  border-color: #9eaf8a;
+}
+.selectWrap {
+  position: relative;
+}
+.selectWrap select {
+  padding-right: 35px;
+  appearance: none;
+  font-size: 12px;
+}
+.selectWrap > svg {
+  position: absolute;
+  top: 14px;
+  right: 13px;
+  color: #9aa38f;
+  pointer-events: none;
+}
+.selectedCount {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-left: 2px;
+  color: #7e936a;
+  background: #edf2e6;
+  border-radius: 4px;
+  font-size: 9px;
+}
+.selectAll {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  color: #949c8a;
+  font-size: 9px;
+}
+.selectAll button {
+  padding: 4px 0;
+  color: #63824f;
+  background: transparent;
+  border: 0;
+  font-size: 10px;
+}
+.checkboxes {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+.checkboxes label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  color: #78816e;
+  background: #fcfdf9;
+  border: 1px solid #e9ece2;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.6;
+  cursor: pointer;
+}
+.checkboxes .selectedSubtopic {
+  color: #4c6541;
+  background: #f3f6ee;
+  border-color: #ced9c3;
+}
+.checkboxes input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  flex-shrink: 0;
+}
+.subtopicPlaceholder {
+  margin-top: 12px;
+  padding: 18px 13px;
+  color: #a0a795;
+  background: #fafbf7;
+  border: 1px dashed #e3e8d9;
+  border-radius: 6px;
+  font-size: 11px;
+}
+.optional {
+  margin-left: auto;
+  color: #a2a795;
+  font-size: 9px;
+  font-weight: 400;
+}
+.field textarea {
+  min-height: 100px;
+  font-size: 11px;
+}
+.fieldHint {
+  color: #a0a694;
+  font-size: 9px;
+  line-height: 1.7;
+}
+.formFooter {
+  padding: 20px 25px;
+  background: #fcfdf9;
+  border-top: 1px solid var(--color-border);
+}
+.generateButton {
+  width: 100%;
+  font-size: 12px;
+}
+.generateButton > svg:last-child {
+  margin-left: auto;
+}
+.formFooter p {
+  margin-top: 11px;
+  color: #a0a790;
+  font-size: 8px;
+  text-align: center;
+  line-height: 1.7;
+}
+.previewHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 49px;
+  margin-bottom: 15px;
+}
+.previewHeader > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #81916f;
+}
+.previewHeader h2 {
+  color: #5c6d50;
+  font-size: 12px;
+  font-weight: 550;
+}
+.previewLabel {
+  color: #a3ac97;
+  font-size: 7px;
+  letter-spacing: 0.8px;
+}
+.blankPreview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 595px;
+  padding: 40px 30px;
+  border: 1px dashed #dce2d2;
+  border-radius: 10px;
+  background: #f6f8f1;
+  text-align: center;
+}
+.blankPaper {
+  position: relative;
+  width: 111px;
+  height: 141px;
+  margin-bottom: 35px;
+  padding: 24px;
+  color: #8d9e7a;
+  background: #fffffb;
+  border: 1px solid #e1e6d5;
+  border-radius: 5px;
+}
+.blankPaper > div {
+  height: 3px;
+  margin-top: 10px;
+  background: #e6ecdc;
+  border-radius: 2px;
+}
+.blankPaper > div:last-of-type {
+  width: 70%;
+}
+.blankPaper > span {
+  position: absolute;
+  right: -13px;
+  bottom: 15px;
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  background: #e4ebd7;
+  border: 4px solid #f6f8f1;
+  border-radius: 50%;
+}
+.blankPreview h3 {
+  max-width: 270px;
+  color: #637455;
+  font-family: var(--font-heading);
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: -0.6px;
+}
+.blankPreview > p {
+  max-width: 275px;
+  margin-top: 16px;
+  color: #9ba48f;
+  font-size: 11px;
+  line-height: 1.9;
+}
+.blankSteps {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 33px;
+  color: #a4ae96;
+  font-size: 9px;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+@media (max-width: 1180px) {
+  .builder {
+    gap: 20px;
+    grid-template-columns: 0.9fr 1fr;
+  }
+  .fields,
+  .formHeader,
+  .formFooter {
+    padding-inline: 20px;
+  }
+}
+@media (max-width: 740px) {
+  .builder {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .blankPreview {
+    min-height: 400px;
+  }
+  .fields {
+    gap: 26px;
+  }
+}

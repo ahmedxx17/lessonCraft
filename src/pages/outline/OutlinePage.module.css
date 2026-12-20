@@ -1,0 +1,100 @@
+.back {
+  margin: -8px 0 22px -8px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 255px;
+  align-items: start;
+  gap: 25px;
+}
+.sidebar {
+  display: grid;
+  gap: 20px;
+}
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 11px;
+  padding: 24px 20px 17px;
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+}
+.actions h2 {
+  font-size: 13px;
+  font-weight: 550;
+}
+.actions p {
+  margin: 1px 0 10px;
+  color: #929c86;
+  font-size: 11px;
+  line-height: 1.8;
+}
+.actions a,
+.actions button {
+  justify-content: flex-start;
+  font-size: 11px;
+}
+.deleteButton {
+  margin-top: 5px;
+  color: #a78076;
+}
+.notes {
+  padding: 22px 20px;
+  background: #f1f4ea;
+  border: 1px solid #e5eadb;
+  border-radius: 9px;
+}
+.notes h2 {
+  color: #728360;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 400;
+}
+.notes p {
+  margin-top: 12px;
+  color: #98a18a;
+  font-size: 10px;
+  line-height: 1.9;
+}
+.notes > span {
+  display: block;
+  margin-top: 17px;
+  color: #a2ae94;
+  font-size: 7px;
+  letter-spacing: 1px;
+}
+.confirmText {
+  color: #89927d;
+  font-size: 13px;
+  line-height: 1.9;
+}
+.confirmActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+}
+@media (max-width: 1180px) {
+  .layout {
+    grid-template-columns: 1fr 220px;
+    gap: 20px;
+  }
+  .actions {
+    padding-inline: 15px;
+  }
+}
+@media (max-width: 740px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .sidebar {
+    grid-template-columns: 1fr;
+  }
+}

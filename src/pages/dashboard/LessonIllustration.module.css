@@ -1,0 +1,41 @@
+﻿.preview {
+  width: 270px;
+  max-width: 100%;
+  padding: 24px;
+  background: white;
+  border: 1px solid #dce3d0;
+  border-radius: 8px;
+}
+.label {
+  color: #7b8e6a;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+.preview h3 {
+  margin: 15px 0 10px;
+  font-family: var(--font-heading);
+  font-size: 23px;
+  font-weight: 500;
+}
+.subject {
+  color: #7b8e6a;
+  font-size: 11px;
+}
+.preview h4 {
+  margin: 24px 0 10px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.preview ul {
+  padding-left: 18px;
+  color: #7b8e6a;
+  font-size: 11px;
+  line-height: 2;
+}
+.note {
+  margin-top: 20px;
+  padding-top: 12px;
+  color: #7b8e6a;
+  border-top: 1px solid #e7ebdf;
+  font-size: 10px;
+}

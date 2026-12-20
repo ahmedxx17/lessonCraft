@@ -1,0 +1,100 @@
+.scrollArea {
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+.table th {
+  padding: 13px 20px;
+  color: #92978b;
+  background: #fcfcf9;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  font-size: 8px;
+  font-weight: 550;
+  letter-spacing: 1px;
+}
+.table td {
+  padding: 17px 20px;
+  color: #747c6d;
+  border-bottom: 1px solid #eef0e9;
+  font-size: 11px;
+}
+.table tr:last-child td {
+  border-bottom: 0;
+}
+.table tbody tr:hover {
+  background: #fcfdf9;
+}
+.title {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.title strong {
+  display: block;
+  color: #3d4738;
+  font-size: 12px;
+  font-weight: 550;
+}
+.title:hover strong {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.title small {
+  display: block;
+  margin-top: 6px;
+  color: #9a9f94;
+  font-size: 9px;
+}
+.fileIcon {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 40px;
+  color: #8a967e;
+  border: 1px solid #e9ecdf;
+  border-radius: 6px;
+  background: #fafbf6;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.actions a {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  min-height: 32px;
+  padding: 0;
+  color: #8d9586;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+}
+.actions a:hover {
+  color: var(--color-primary);
+  background: var(--color-sage);
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+@media (max-width: 1180px) {
+  .table th,
+  .table td {
+    padding-inline: 15px;
+  }
+  .date {
+    font-size: 10px;
+  }
+}
