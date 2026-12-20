@@ -8,12 +8,14 @@ import {
   Plus,
   Sprout,
 } from 'lucide-react';
+
 import { useWorkspace } from '../../context/useWorkspace';
 import Button from '../../components/ui/Button';
 import EmptyState from '../../components/ui/EmptyState';
 import PageHeading from '../../components/ui/PageHeading';
 import OutlineTable from '../../components/outlines/OutlineTable';
 import LessonIllustration from './LessonIllustration';
+
 import styles from './DashboardPage.module.css';
 
 export default function DashboardPage() {

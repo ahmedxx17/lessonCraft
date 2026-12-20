@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   ArrowUpRight,
@@ -14,10 +15,12 @@ import {
   Settings,
   X,
 } from 'lucide-react';
+
 import { useWorkspace } from '../../context/useWorkspace';
 import { getInitials } from '../../lib/format';
 import Button from '../ui/Button';
 import Modal from '../ui/Modal';
+
 import styles from './AppLayout.module.css';
 
 const navigation = [

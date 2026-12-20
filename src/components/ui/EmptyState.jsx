@@ -1,5 +1,7 @@
 import { BookOpen } from 'lucide-react';
+
 import Button from './Button';
+
 import styles from './EmptyState.module.css';
 
 export default function EmptyState({ title, description, actionLabel, actionTo }) {

@@ -1,7 +1,10 @@
 import { useState } from 'react';
+
 import { BookOpen, LogIn, UserPlus } from 'lucide-react';
+
 import Button from '../components/ui/Button';
 import { useWorkspace } from '../context/useWorkspace';
+
 import styles from './AuthPage.module.css';
 
 export default function AuthPage({ connectionError = '', onRetry, initializing = false }) {

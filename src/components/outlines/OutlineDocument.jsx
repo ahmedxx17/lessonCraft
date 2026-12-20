@@ -1,5 +1,7 @@
 import { Clock3, GraduationCap } from 'lucide-react';
+
 import SubjectBadge from '../ui/SubjectBadge';
+
 import styles from './OutlineDocument.module.css';
 
 export default function OutlineDocument({ outline }) {

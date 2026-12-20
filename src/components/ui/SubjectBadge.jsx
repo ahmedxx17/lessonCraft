@@ -1,4 +1,5 @@
 import { subjectColors } from '../../data/curriculum';
+
 import styles from './SubjectBadge.module.css';
 
 export default function SubjectBadge({ subject }) {

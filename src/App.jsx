@@ -1,4 +1,5 @@
 import { Route, Routes } from 'react-router-dom';
+
 import AppLayout from './components/layout/AppLayout';
 import { useWorkspace } from './context/useWorkspace';
 import AuthPage from './pages/AuthPage';

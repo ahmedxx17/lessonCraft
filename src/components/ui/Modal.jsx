@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react';
+
 import { X } from 'lucide-react';
+
 import styles from './Modal.module.css';
 
 export default function Modal({ title, children, onClose }) {

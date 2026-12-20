@@ -1,10 +1,13 @@
 import { useState } from 'react';
+
 import { BookOpen, Check, Save, UserRound } from 'lucide-react';
+
 import { useWorkspace } from '../../context/useWorkspace';
 import { subjects } from '../../data/curriculum';
 import { getInitials } from '../../lib/format';
 import Button from '../../components/ui/Button';
 import PageHeading from '../../components/ui/PageHeading';
+
 import styles from './SettingsPage.module.css';
 
 export default function SettingsPage() {
