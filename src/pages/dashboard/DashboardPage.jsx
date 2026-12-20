@@ -1,9 +1,6 @@
 import {
   ArrowUpRight,
-  BookOpen,
   CalendarDays,
-  Clock3,
-  Files,
   Lightbulb,
   Plus,
   Sprout,
@@ -13,26 +10,13 @@ import { useWorkspace } from '@/context/useWorkspace';
 import { Button, EmptyState, PageHeading } from '@/components/ui';
 import OutlineTable from '@/components/outlines/OutlineTable';
 import LessonIllustration from './LessonIllustration';
+import DashboardStats from './DashboardStats';
 
 import styles from './DashboardPage.module.css';
 
 export default function DashboardPage() {
   const { outlines, profile } = useWorkspace();
   const firstName = profile.name.trim().split(/\s+/)[0] || 'teacher';
-  const exploredSubjects = [];
-  let totalMinutes = 0;
-
-  // Count each subject once and add up the planned lesson time.
-  for (const outline of outlines) {
-    totalMinutes += outline.duration;
-    if (!exploredSubjects.includes(outline.subject)) {
-      exploredSubjects.push(outline.subject);
-    }
-  }
-
-  const subjectCount = exploredSubjects.length;
-  const hours = Math.floor(totalMinutes / 60);
-  const minutes = totalMinutes % 60;
   const today = new Date();
   let greeting = 'Good evening';
   if (today.getHours() < 12) {
@@ -40,29 +24,6 @@ export default function DashboardPage() {
   } else if (today.getHours() < 18) {
     greeting = 'Good afternoon';
   }
-  const stats = [
-    {
-      label: 'Saved outlines',
-      value: String(outlines.length).padStart(2, '0'),
-      note: 'Good ideas, all in one place',
-      icon: Files,
-      color: 'green',
-    },
-    {
-      label: 'Subjects explored',
-      value: String(subjectCount).padStart(2, '0'),
-      note: 'A little curiosity goes a long way',
-      icon: BookOpen,
-      color: 'amber',
-    },
-    {
-      label: 'Teaching time planned',
-      value: `${hours}h ${minutes}m`,
-      note: 'Ready for the classroom',
-      icon: Clock3,
-      color: 'blue',
-    },
-  ];
 
   return (
     <>
@@ -111,23 +72,7 @@ export default function DashboardPage() {
         </div>
       </section>
 
-      <section className={styles.stats} aria-label="Your workspace at a glance">
-        {stats.map(({ label, value, note, icon: Icon, color }) => (
-          <div className={styles.stat} key={label}>
-            <div className={styles.statTop}>
-              <span>{label}</span>
-              <span className={`${styles.statIcon} ${styles[color]}`}>
-                <Icon size={18} strokeWidth={1.5} />
-              </span>
-            </div>
-            <strong>{value}</strong>
-            <p>
-              <span className={styles.statDot} />
-              {note}
-            </p>
-          </div>
-        ))}
-      </section>
+      <DashboardStats outlines={outlines} />
 
       <section className={styles.recent} aria-labelledby="recent-title">
         <div className={styles.sectionHeader}>
