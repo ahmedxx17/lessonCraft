@@ -1,5 +1,18 @@
 import styles from './CreateOutlinePage.module.css';
 
+function SubtopicCheckbox({ subtopic, selected, toggleSubtopic }) {
+  return (
+    <label className={selected ? styles.selectedSubtopic : ''}>
+      <input
+        type="checkbox"
+        checked={selected}
+        onChange={() => toggleSubtopic(subtopic)}
+      />
+      <span>{subtopic}</span>
+    </label>
+  );
+}
+
 export default function SubtopicSelector({
   selection,
   availableSubtopics,
@@ -25,21 +38,12 @@ export default function SubtopicSelector({
           </div>
           <div className={styles.checkboxes}>
             {availableSubtopics.map((subtopic) => (
-              <label
+              <SubtopicCheckbox
                 key={subtopic}
-                className={
-                  selection.subtopics.includes(subtopic)
-                    ? styles.selectedSubtopic
-                    : ''
-                }
-              >
-                <input
-                  type="checkbox"
-                  checked={selection.subtopics.includes(subtopic)}
-                  onChange={() => toggleSubtopic(subtopic)}
-                />
-                <span>{subtopic}</span>
-              </label>
+                subtopic={subtopic}
+                selected={selection.subtopics.includes(subtopic)}
+                toggleSubtopic={toggleSubtopic}
+              />
             ))}
           </div>
         </>
