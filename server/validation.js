@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { profileLimits } from '../shared/fieldLimits.js';
 import { durations, grades, subjects } from '../shared/lessonChoices.js';
 
 const boundedText = (max) => z.string().trim().min(1).max(max);
@@ -31,8 +32,8 @@ export const loginSchema = z
 
 export const profileSchema = z
   .object({
-    name: boundedText(80),
-    school: z.string().trim().max(120),
+    name: boundedText(profileLimits.name),
+    school: z.string().trim().max(profileLimits.school),
     subject: z.enum(['', ...subjects]),
     grade: z.enum(['', ...grades]),
     duration: z.enum(['', ...durations]),

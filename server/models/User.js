@@ -1,10 +1,11 @@
 import mongoose from 'mongoose';
+import { profileLimits } from '../../shared/fieldLimits.js';
 import { durations, grades, subjects } from '../../shared/lessonChoices.js';
 
 const profileSchema = new mongoose.Schema(
   {
-    name: { type: String, default: '', maxlength: 80 },
-    school: { type: String, default: '', maxlength: 120 },
+    name: { type: String, default: '', maxlength: profileLimits.name },
+    school: { type: String, default: '', maxlength: profileLimits.school },
     subject: {
       type: String,
       enum: ['', ...subjects],

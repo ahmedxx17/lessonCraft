@@ -1,4 +1,5 @@
 import { BookOpen, Check, Save, UserRound } from 'lucide-react';
+import { profileLimits } from '../../../shared/fieldLimits.js';
 
 import { durations, grades } from '@/lib/lesson';
 import { useProfileForm } from './useProfileForm';
@@ -18,7 +19,7 @@ function SchoolField({ value, onChange }) {
         id="school"
         name="school"
         autoComplete="organization"
-        maxLength={120}
+        maxLength={profileLimits.school}
         placeholder="Where do you inspire young minds?"
         value={value}
         onChange={onChange}
@@ -37,7 +38,7 @@ function ProfileFields({ values, handleChange }) {
           name="name"
           autoComplete="name"
           required
-          maxLength={80}
+          maxLength={profileLimits.name}
           pattern=".*\S.*"
           title="Enter your name"
           value={values.name}

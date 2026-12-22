@@ -55,7 +55,11 @@ test('profile updates trim fields and return the public profile with email', asy
 });
 
 test('invalid preferences and extra fields retain their exact rejection', async () => {
-  for (const invalid of [{ grade: '8' }, { duration: 45 }, { name: ' ' }, { email: 'extra' }]) {
+  const invalidFields = [
+    { grade: '8' }, { duration: 45 }, { name: ' ' }, { email: 'extra' },
+    { name: 'a'.repeat(81) }, { school: 'b'.repeat(121) },
+  ];
+  for (const invalid of invalidFields) {
     await request('PUT', 'profile', { ...profile, ...invalid }, 400, {
       error: 'Check the profile fields.',
     });
