@@ -1,8 +1,5 @@
 import { z } from 'zod';
-
-const subjects = ['Biology', 'Chemistry', 'Physics', 'Mathematics', 'English'];
-const grades = ['9', '10'];
-const durations = ['30', '40', '45', '60'];
+import { durations, grades, subjects } from '../shared/lessonChoices.js';
 
 const boundedText = (max) => z.string().trim().min(1).max(max);
 

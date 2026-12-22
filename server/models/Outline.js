@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { durations, grades, subjects } from '../../shared/lessonChoices.js';
 
 const sectionSchema = new mongoose.Schema(
   {
@@ -18,14 +19,14 @@ const outlineSchema = new mongoose.Schema(
       index: true,
     },
     title: { type: String, required: true, maxlength: 120 },
-    grade: { type: String, enum: ['9', '10'], required: true },
+    grade: { type: String, enum: grades, required: true },
     subject: {
       type: String,
-      enum: ['Biology', 'Chemistry', 'Physics', 'Mathematics', 'English'],
+      enum: subjects,
       required: true,
     },
     subtopics: { type: [{ type: String, maxlength: 120 }], required: true },
-    duration: { type: Number, enum: [30, 40, 45, 60], required: true },
+    duration: { type: Number, enum: durations.map(Number), required: true },
     instructions: { type: String, maxlength: 1000, default: '' },
     objectives: { type: [{ type: String, maxlength: 280 }], required: true },
     materials: { type: [{ type: String, maxlength: 120 }], required: true },

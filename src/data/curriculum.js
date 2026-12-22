@@ -117,4 +117,4 @@ export const subjectColors = {
   English: 'rose',
 };
 
-export const subjects = Object.keys(curriculum['9']);
+export { subjects } from '../../shared/lessonChoices.js';

@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { durations, grades, subjects } from '../../shared/lessonChoices.js';
 
 const profileSchema = new mongoose.Schema(
   {
@@ -6,11 +7,11 @@ const profileSchema = new mongoose.Schema(
     school: { type: String, default: '', maxlength: 120 },
     subject: {
       type: String,
-      enum: ['', 'Biology', 'Chemistry', 'Physics', 'Mathematics', 'English'],
+      enum: ['', ...subjects],
       default: '',
     },
-    grade: { type: String, enum: ['', '9', '10'], default: '' },
-    duration: { type: String, enum: ['', '30', '40', '45', '60'], default: '' },
+    grade: { type: String, enum: ['', ...grades], default: '' },
+    duration: { type: String, enum: ['', ...durations], default: '' },
   },
   { _id: false, strict: 'throw' },
 );

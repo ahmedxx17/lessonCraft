@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { durations, grades, subjects } from '../shared/lessonChoices.js';
+import { curriculum } from '../src/data/curriculum.js';
 import { changeSelection, initialSelection, lessonOptions } from '../src/pages/create/lessonSelection.js';
 
 const profile = { grade: '9', subject: 'Biology', duration: '45' };
@@ -35,4 +37,12 @@ test('only dependent lesson fields reset when a selection changes', () => {
   });
   assert.deepEqual(changeSelection(lesson, 'duration', '60'), { ...lesson, duration: '60' });
   assert.deepEqual(lesson.subtopics, ['Conservation']);
+});
+
+test('lesson choices retain their order and match the curriculum', () => {
+  assert.deepEqual(grades, ['9', '10']);
+  assert.deepEqual(durations, ['30', '40', '45', '60']);
+  assert.deepEqual(subjects, ['Biology', 'Chemistry', 'Physics', 'Mathematics', 'English']);
+  assert.deepEqual(Object.keys(curriculum), grades);
+  for (const grade of grades) assert.deepEqual(Object.keys(curriculum[grade]), subjects);
 });

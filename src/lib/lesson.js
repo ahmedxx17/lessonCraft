@@ -1,5 +1,4 @@
-export const grades = ['9', '10'];
-export const durations = ['30', '40', '45', '60'];
+export { grades, durations } from '../../shared/lessonChoices.js';
 
 export function isLessonComplete(selection) {
   return Boolean(
