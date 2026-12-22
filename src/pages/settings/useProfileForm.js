@@ -2,21 +2,27 @@ import { useState } from 'react';
 
 import { useWorkspace } from '@/context/useWorkspace';
 
+function profileHasChanges(values, profile) {
+  return Object.keys(values).some((field) => values[field] !== profile[field]);
+}
+
+function normalizeProfile(values) {
+  return {
+    ...values,
+    name: values.name.trim(),
+    email: values.email.trim(),
+    school: values.school.trim(),
+  };
+}
+
 export function useProfileForm() {
   const { profile, updateProfile } = useWorkspace();
   const [values, setValues] = useState({ ...profile });
   const [saving, setSaving] = useState(false);
-  let hasChanges = false;
-  for (const field in values) {
-    if (values[field] !== profile[field]) {
-      hasChanges = true;
-      break;
-    }
-  }
+  const hasChanges = profileHasChanges(values, profile);
 
   function handleChange(event) {
     const { name, value } = event.target;
-    // Keep the other fields and replace the field that changed.
     setValues((current) => ({ ...current, [name]: value }));
   }
 
@@ -24,12 +30,7 @@ export function useProfileForm() {
     event.preventDefault();
     if (!values.name.trim()) return;
     setSaving(true);
-    const updatedProfile = {
-      ...values,
-      name: values.name.trim(),
-      email: values.email.trim(),
-      school: values.school.trim(),
-    };
+    const updatedProfile = normalizeProfile(values);
     const saved = await updateProfile(updatedProfile);
     if (saved) setValues(updatedProfile);
     setSaving(false);
