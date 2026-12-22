@@ -1,5 +1,6 @@
 import { ArrowRight, BookOpen, ChevronDown, Sparkles } from 'lucide-react';
 
+import { lessonLimits } from '../../../shared/fieldLimits.js';
 import { Button } from '@/components/ui';
 import { durations, isLessonComplete } from '@/lib/lesson';
 import { useLessonForm } from './useLessonForm';
@@ -50,7 +51,7 @@ function TeachingNotes({ value, updateSelection }) {
       <textarea
         id="instructions"
         placeholder="Anything to keep in mind? Add a note for your lesson…"
-        maxLength={1000}
+        maxLength={lessonLimits.instructions}
         value={value}
         onChange={(event) => updateSelection('instructions', event.target.value)}
       />

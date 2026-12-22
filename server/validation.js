@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { profileLimits } from '../shared/fieldLimits.js';
+import { lessonLimits, profileLimits } from '../shared/fieldLimits.js';
 import { durations, grades, subjects } from '../shared/lessonChoices.js';
 
 const boundedText = (max) => z.string().trim().min(1).max(max);
@@ -44,36 +44,36 @@ export const generationInputSchema = z
   .object({
     grade: z.enum(grades),
     subject: z.enum(subjects),
-    topic: boundedText(120),
-    subtopics: z.array(boundedText(120)).min(1).max(8),
+    topic: boundedText(lessonLimits.title),
+    subtopics: z.array(boundedText(lessonLimits.subtopic)).min(1).max(lessonLimits.subtopicCount),
     duration: z.enum(durations),
-    instructions: z.string().trim().max(1000),
+    instructions: z.string().trim().max(lessonLimits.instructions),
   })
   .strict();
 
 export const generatedOutlineSchema = z
   .object({
-    title: boundedText(120),
+    title: boundedText(lessonLimits.title),
     grade: z.enum(grades),
     subject: z.enum(subjects),
-    subtopics: z.array(boundedText(120)).min(1).max(8),
+    subtopics: z.array(boundedText(lessonLimits.subtopic)).min(1).max(lessonLimits.subtopicCount),
     duration: z.number().int().min(30).max(60),
-    instructions: z.string().max(1000),
-    objectives: z.array(boundedText(280)).min(1).max(10),
-    materials: z.array(boundedText(120)).min(1).max(12),
+    instructions: z.string().max(lessonLimits.instructions),
+    objectives: z.array(boundedText(lessonLimits.objective)).min(1).max(10),
+    materials: z.array(boundedText(lessonLimits.material)).min(1).max(12),
     sections: z
       .array(
         z
           .object({
-            title: boundedText(100),
-            minutes: z.number().int().min(1).max(60),
-            content: boundedText(1200),
+            title: boundedText(lessonLimits.sectionTitle),
+            minutes: z.number().int().min(1).max(lessonLimits.sectionMinutes),
+            content: boundedText(lessonLimits.sectionContent),
           })
           .strict(),
       )
       .min(3)
       .max(8),
-    assessment: z.array(boundedText(500)).min(1).max(10),
-    homework: boundedText(1000),
+    assessment: z.array(boundedText(lessonLimits.assessment)).min(1).max(10),
+    homework: boundedText(lessonLimits.homework),
   })
   .strict();

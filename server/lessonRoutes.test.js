@@ -67,10 +67,15 @@ test('invalid preferences and extra fields retain their exact rejection', async 
 });
 
 test('generation checks selection and curriculum before provider availability', async () => {
-  for (const invalid of [{ subtopics: [] }, { topic: 'Unknown' }, { duration: '35' }]) {
+  const invalidFields = [
+    { subtopics: [] }, { topic: 'Unknown' }, { duration: '35' }, { instructions: 'x'.repeat(1001) },
+  ];
+  for (const invalid of invalidFields) {
     await request('POST', 'generate', { ...selection, ...invalid }, 400, {
       error: 'Choose a valid class, subject, topic, and subtopic.',
     });
   }
-  await request('POST', 'generate', selection, 503, { error: 'Lesson generation is not configured.' });
+  await request('POST', 'generate', { ...selection, instructions: 'x'.repeat(1000) }, 503, {
+    error: 'Lesson generation is not configured.',
+  });
 });
