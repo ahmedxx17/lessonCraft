@@ -8,7 +8,7 @@ export default function DeleteOutlineModal({ outline, setConfirmDelete, handleDe
   return (
     <Modal title="Remove this outline?" onClose={() => setConfirmDelete(false)}>
       <p className={styles.confirmText}>
-        “{outline.title}” will be removed from your saved outlines in this browser.
+        “{outline.title}” will be removed from your account.
       </p>
       <div className={styles.confirmActions}>
         <Button variant="secondary" onClick={() => setConfirmDelete(false)}>

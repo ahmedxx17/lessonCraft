@@ -23,7 +23,7 @@ export default function OutlinePage() {
     return (
       <EmptyState
         title="This outline isn’t in your library."
-        description="It may have been removed or saved in another browser. Return to the overview to explore recent outlines."
+        description="It may have been deleted or saved to a different account. Return to the overview to explore recent outlines."
         actionTo="/"
         actionLabel="Back to overview"
       />
@@ -47,7 +47,7 @@ export default function OutlinePage() {
         <PageHeading
           eyebrow="ONE GOOD IDEA, READY TO TEACH"
           title="Your lesson, all laid out."
-          description={`Saved ${formatDate(outline.createdAt)} · Available in this browser`}
+          description={`Saved to your account on ${formatDate(outline.createdAt)}`}
         />
       </div>
       <div className={styles.layout}>

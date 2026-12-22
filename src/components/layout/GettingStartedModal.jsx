@@ -30,8 +30,8 @@ export default function GettingStartedModal({ setGuideOpen }) {
         </li>
       </ol>
       <p className={styles.guideNote}>
-        This frontend uses sample lesson content. Your preferences are stored in this
-        browser, ready for your next visit.
+        Your outlines and preferences are saved to your account. Sign in on any
+        device to access them.
       </p>
       <Button to="/create" onClick={() => setGuideOpen(false)}>
         Create an outline
