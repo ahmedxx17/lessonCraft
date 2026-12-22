@@ -14,16 +14,27 @@ import DashboardStats from './DashboardStats';
 
 import styles from './DashboardPage.module.css';
 
+const recentOutlineLimit = 4;
+
+function getGreeting(hour) {
+  if (hour < 12) return 'Good morning';
+  if (hour < 18) return 'Good afternoon';
+  return 'Good evening';
+}
+
+function formatDashboardDate(date) {
+  return date.toLocaleDateString('en', {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+  });
+}
+
 export default function DashboardPage() {
   const { outlines, profile } = useWorkspace();
   const firstName = profile.name.trim().split(/\s+/)[0] || 'teacher';
   const today = new Date();
-  let greeting = 'Good evening';
-  if (today.getHours() < 12) {
-    greeting = 'Good morning';
-  } else if (today.getHours() < 18) {
-    greeting = 'Good afternoon';
-  }
+  const greeting = getGreeting(today.getHours());
 
   return (
     <>
@@ -35,11 +46,7 @@ export default function DashboardPage() {
         <div className={styles.today}>
           <CalendarDays size={15} strokeWidth={1.6} />
           <time dateTime={today.toLocaleDateString('en-CA')}>
-            {today.toLocaleDateString('en', {
-              weekday: 'short',
-              month: 'short',
-              day: 'numeric',
-            })}
+            {formatDashboardDate(today)}
           </time>
         </div>
       </PageHeading>
@@ -84,7 +91,7 @@ export default function DashboardPage() {
           </div>
         </div>
         {outlines.length ? (
-          <OutlineTable outlines={outlines.slice(0, 4)} />
+          <OutlineTable outlines={outlines.slice(0, recentOutlineLimit)} />
         ) : (
           <EmptyState
             title="Your next great lesson starts here"
