@@ -8,6 +8,77 @@ import SubtopicSelector from './SubtopicSelector';
 
 import styles from './CreateOutlinePage.module.css';
 
+function formatDuration(duration) {
+  return `${duration} minutes`;
+}
+
+function LessonSelect({
+  id, label, step, placeholder, options, value, disabled, required, formatOption, updateSelection,
+}) {
+  return (
+    <div className={styles.field}>
+      <label htmlFor={id}>
+        {step && <span className={styles.step}>{step}</span>}{label}
+      </label>
+      <div className={styles.selectWrap}>
+        <select
+          id={id}
+          value={value}
+          disabled={disabled}
+          onChange={(event) => updateSelection(id, event.target.value)}
+          required={required}
+        >
+          <option value="" disabled>{placeholder}</option>
+          {options.map((option) => formatOption ? (
+            <option value={option} key={option}>{formatOption(option)}</option>
+          ) : (
+            <option key={option}>{option}</option>
+          ))}
+        </select>
+        <ChevronDown size={15} />
+      </div>
+    </div>
+  );
+}
+
+function TeachingNotes({ value, updateSelection }) {
+  return (
+    <div className={styles.field}>
+      <label htmlFor="instructions">
+        Teaching notes<span className={styles.optional}>optional</span>
+      </label>
+      <textarea
+        id="instructions"
+        placeholder="Anything to keep in mind? Add a note for your lesson…"
+        maxLength={1000}
+        value={value}
+        onChange={(event) => updateSelection('instructions', event.target.value)}
+      />
+      <p className={styles.fieldHint}>
+        Included with your outline for easy reference.
+      </p>
+    </div>
+  );
+}
+
+function GenerationControls({ generating, selection }) {
+  return (
+    <div className={styles.formFooter}>
+      <Button
+        type="submit"
+        className={styles.generateButton}
+        disabled={generating || !isLessonComplete(selection)}
+        descriptionId="generation-note"
+      >
+        <Sparkles size={16} />
+        {generating ? 'Generating outline…' : 'Generate outline'}
+        <ArrowRight size={16} />
+      </Button>
+      <p id="generation-note">Review the generated draft before teaching.</p>
+    </div>
+  );
+}
+
 export default function LessonDetailsForm() {
   const {
     selection,
@@ -36,50 +107,28 @@ export default function LessonDetailsForm() {
       <fieldset className={styles.fields}>
         <legend className={styles.srOnly}>Lesson details</legend>
         <GradeSelector selection={selection} updateSelection={updateSelection} />
-        <div className={styles.field}>
-          <label htmlFor="subject">
-            <span className={styles.step}>02</span>Select a subject
-          </label>
-          <div className={styles.selectWrap}>
-            <select
-              id="subject"
-              value={selection.subject}
-              disabled={!selection.grade}
-              onChange={(event) => updateSelection('subject', event.target.value)}
-              required
-            >
-              <option value="" disabled>
-                Select a subject
-              </option>
-              {availableSubjects.map((subject) => (
-                <option key={subject}>{subject}</option>
-              ))}
-            </select>
-            <ChevronDown size={15} />
-          </div>
-        </div>
-        <div className={styles.field}>
-          <label htmlFor="topic">
-            <span className={styles.step}>03</span>Pick your topic
-          </label>
-          <div className={styles.selectWrap}>
-            <select
-              id="topic"
-              value={selection.topic}
-              disabled={!selection.subject}
-              onChange={(event) => updateSelection('topic', event.target.value)}
-              required
-            >
-              <option value="" disabled>
-                What are we teaching?
-              </option>
-              {availableTopics.map((topic) => (
-                <option key={topic}>{topic}</option>
-              ))}
-            </select>
-            <ChevronDown size={15} />
-          </div>
-        </div>
+        <LessonSelect
+          id="subject"
+          label="Select a subject"
+          step="02"
+          placeholder="Select a subject"
+          options={availableSubjects}
+          value={selection.subject}
+          disabled={!selection.grade}
+          required
+          updateSelection={updateSelection}
+        />
+        <LessonSelect
+          id="topic"
+          label="Pick your topic"
+          step="03"
+          placeholder="What are we teaching?"
+          options={availableTopics}
+          value={selection.topic}
+          disabled={!selection.subject}
+          required
+          updateSelection={updateSelection}
+        />
         <SubtopicSelector
           selection={selection}
           availableSubtopics={availableSubtopics}
@@ -87,55 +136,18 @@ export default function LessonDetailsForm() {
           toggleSubtopic={toggleSubtopic}
           toggleAllSubtopics={toggleAllSubtopics}
         />
-        <div className={styles.field}>
-          <label htmlFor="duration">Lesson duration</label>
-          <div className={styles.selectWrap}>
-            <select
-              id="duration"
-              value={selection.duration}
-              onChange={(event) => updateSelection('duration', event.target.value)}
-            >
-              <option value="" disabled>
-                Select a duration
-              </option>
-              {durations.map((duration) => (
-                <option value={duration} key={duration}>
-                  {duration} minutes
-                </option>
-              ))}
-            </select>
-            <ChevronDown size={15} />
-          </div>
-        </div>
-        <div className={styles.field}>
-          <label htmlFor="instructions">
-            Teaching notes<span className={styles.optional}>optional</span>
-          </label>
-          <textarea
-            id="instructions"
-            placeholder="Anything to keep in mind? Add a note for your lesson…"
-            maxLength={1000}
-            value={selection.instructions}
-            onChange={(event) => updateSelection('instructions', event.target.value)}
-          />
-          <p className={styles.fieldHint}>
-            Included with your outline for easy reference.
-          </p>
-        </div>
+        <LessonSelect
+          id="duration"
+          label="Lesson duration"
+          placeholder="Select a duration"
+          options={durations}
+          value={selection.duration}
+          formatOption={formatDuration}
+          updateSelection={updateSelection}
+        />
+        <TeachingNotes value={selection.instructions} updateSelection={updateSelection} />
       </fieldset>
-      <div className={styles.formFooter}>
-        <Button
-          type="submit"
-          className={styles.generateButton}
-          disabled={generating || !isLessonComplete(selection)}
-          descriptionId="generation-note"
-        >
-          <Sparkles size={16} />
-          {generating ? 'Generating outline…' : 'Generate outline'}
-          <ArrowRight size={16} />
-        </Button>
-        <p id="generation-note">Review the generated draft before teaching.</p>
-      </div>
+      <GenerationControls generating={generating} selection={selection} />
     </form>
   );
 }
