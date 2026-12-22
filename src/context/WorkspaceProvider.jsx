@@ -15,22 +15,20 @@ const defaultProfile = {
 
 export function WorkspaceProvider({ children }) {
   const [outlines, setOutlines] = useState([]);
-  const [profile, setProfile] = useState(defaultProfile);
   const [user, setUser] = useState(null);
+  const profile = user?.profile ?? defaultProfile;
   const [status, setStatus] = useState('loading');
   const [connectionError, setConnectionError] = useState('');
   const [toast, setToast] = useState('');
 
   function setWorkspace(workspace) {
     setUser(workspace.user);
-    setProfile(workspace.user.profile);
     setOutlines(workspace.outlines);
   }
 
   function resetWorkspace() {
     setOutlines([]);
     setUser(null);
-    setProfile(defaultProfile);
   }
 
   async function loadWorkspace() {
@@ -100,7 +98,10 @@ export function WorkspaceProvider({ children }) {
   async function updateProfile(next) {
     try {
       const result = await workspaceService.updateProfile(next);
-      setProfile((current) => ({ ...current, ...result.profile }));
+      setUser((current) => current && ({
+        ...current,
+        profile: { ...current.profile, ...result.profile },
+      }));
       setToast('Your preferences have been saved.');
       return true;
     } catch {
