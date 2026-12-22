@@ -20,7 +20,7 @@ function getPageLabel(pathname) {
 }
 
 export default function AppLayout() {
-  const { profile, toast, clearToast, logout } = useWorkspace();
+  const { profile, toast, toastType, clearToast, logout } = useWorkspace();
   const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
@@ -72,7 +72,7 @@ export default function AppLayout() {
           <span>LessonCraft © {new Date().getFullYear()}</span>
         </footer>
       </div>
-      <WorkspaceToast toast={toast} clearToast={clearToast} />
+      <WorkspaceToast toast={toast} type={toastType} clearToast={clearToast} />
       {guideOpen && (
         <GettingStartedModal setGuideOpen={setGuideOpen} />
       )}

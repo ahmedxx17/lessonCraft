@@ -19,7 +19,11 @@ export function WorkspaceProvider({ children }) {
   const profile = user?.profile ?? defaultProfile;
   const [status, setStatus] = useState('loading');
   const [connectionError, setConnectionError] = useState('');
-  const [toast, setToast] = useState('');
+  const [notification, setNotification] = useState(null);
+
+  function showToast(message, type = 'success') {
+    setNotification({ message, type });
+  }
 
   function setWorkspace(workspace) {
     setUser(workspace.user);
@@ -71,26 +75,26 @@ export function WorkspaceProvider({ children }) {
       await authService.logout();
       resetWorkspace();
       setStatus('unauthenticated');
-      setToast('You have signed out.');
+      showToast('You have signed out.');
       return true;
     } catch {
-      setToast('Could not sign out. Check your connection and try again.');
+      showToast('Could not sign out. Check your connection and try again.', 'error');
       return false;
     }
   }
 
   function clearToast() {
-    setToast('');
+    setNotification(null);
   }
 
   async function deleteOutline(id) {
     try {
       await workspaceService.deleteOutline(id);
       setOutlines((current) => current.filter((outline) => outline.id !== id));
-      setToast('Outline removed from your library.');
+      showToast('Outline removed from your library.');
       return true;
     } catch {
-      setToast('Could not remove this outline. Check your connection and try again.');
+      showToast('Could not remove this outline. Check your connection and try again.', 'error');
       return false;
     }
   }
@@ -102,10 +106,10 @@ export function WorkspaceProvider({ children }) {
         ...current,
         profile: { ...current.profile, ...result.profile },
       }));
-      setToast('Your preferences have been saved.');
+      showToast('Your preferences have been saved.');
       return true;
     } catch {
-      setToast('Could not save your preferences. Check your connection and try again.');
+      showToast('Could not save your preferences. Check your connection and try again.', 'error');
       return false;
     }
   }
@@ -116,7 +120,7 @@ export function WorkspaceProvider({ children }) {
       setOutlines((current) => [result.outline, ...current]);
       return result.outline;
     } catch (error) {
-      setToast(error.status ? error.message : 'Could not generate the outline. Try again.');
+      showToast(error.status ? error.message : 'Could not generate the outline. Try again.', 'error');
       return null;
     }
   }
@@ -129,7 +133,8 @@ export function WorkspaceProvider({ children }) {
         user,
         status,
         connectionError,
-        toast,
+        toast: notification?.message ?? '',
+        toastType: notification?.type,
         loadWorkspace,
         authenticate,
         logout,
