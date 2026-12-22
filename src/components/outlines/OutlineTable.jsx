@@ -6,6 +6,42 @@ import { SubjectBadge } from '@/components/ui';
 
 import styles from './OutlineTable.module.css';
 
+function OutlineRow({ outline }) {
+  const destination = `/outlines/${outline.id}`;
+  return (
+    <tr>
+      <td>
+        <Link to={destination} className={styles.title}>
+          <span className={styles.fileIcon}>
+            <FileText size={18} strokeWidth={1.5} />
+          </span>
+          <span>
+            <strong>{outline.title}</strong>
+            <small>{outline.subtopics.length} subtopics · Saved outline</small>
+          </span>
+        </Link>
+      </td>
+      <td>
+        <SubjectBadge subject={outline.subject} />
+      </td>
+      <td>Grade {outline.grade}</td>
+      <td>{outline.duration} min</td>
+      <td className={styles.date}>{formatDate(outline.createdAt)}</td>
+      <td>
+        <div className={styles.actions}>
+          <Link
+            to={destination}
+            aria-label={`Open ${outline.title}`}
+            title="Open outline"
+          >
+            <ArrowUpRight size={17} strokeWidth={1.6} />
+          </Link>
+        </div>
+      </td>
+    </tr>
+  );
+}
+
 export default function OutlineTable({ outlines }) {
   return (
     <div className={styles.scrollArea}>
@@ -24,36 +60,7 @@ export default function OutlineTable({ outlines }) {
         </thead>
         <tbody>
           {outlines.map((outline) => (
-            <tr key={outline.id}>
-              <td>
-                <Link to={`/outlines/${outline.id}`} className={styles.title}>
-                  <span className={styles.fileIcon}>
-                    <FileText size={18} strokeWidth={1.5} />
-                  </span>
-                  <span>
-                    <strong>{outline.title}</strong>
-                    <small>{outline.subtopics.length} subtopics · Saved outline</small>
-                  </span>
-                </Link>
-              </td>
-              <td>
-                <SubjectBadge subject={outline.subject} />
-              </td>
-              <td>Grade {outline.grade}</td>
-              <td>{outline.duration} min</td>
-              <td className={styles.date}>{formatDate(outline.createdAt)}</td>
-              <td>
-                <div className={styles.actions}>
-                  <Link
-                    to={`/outlines/${outline.id}`}
-                    aria-label={`Open ${outline.title}`}
-                    title="Open outline"
-                  >
-                    <ArrowUpRight size={17} strokeWidth={1.6} />
-                  </Link>
-                </div>
-              </td>
-            </tr>
+            <OutlineRow key={outline.id} outline={outline} />
           ))}
         </tbody>
       </table>
