@@ -15,7 +15,8 @@ const configSchema = z.object({
 
 const result = configSchema.safeParse(process.env);
 if (!result.success) {
-  console.error('Invalid server configuration. Check the required environment variables.');
+  const fields = [...new Set(result.error.issues.map(({ path }) => path.join('.')))];
+  console.error(`Invalid server configuration. Check these environment variables: ${fields.join(', ')}.`);
   process.exit(1);
 }
 
