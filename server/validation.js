@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { lessonLimits, profileLimits } from '../shared/fieldLimits.js';
+import { lessonLimits, profileLimits, registrationPasswordMinLength } from '../shared/fieldLimits.js';
 import { durations, grades, subjects } from '../shared/lessonChoices.js';
 
 const boundedText = (max) => z.string().trim().min(1).max(max);
@@ -14,7 +14,7 @@ export const registerSchema = z
     email: z.string().trim().toLowerCase().email().max(254),
     password: z
       .string()
-      .min(12)
+      .min(registrationPasswordMinLength)
       .refine((value) => Buffer.byteLength(value, 'utf8') <= 72),
   })
   .strict();

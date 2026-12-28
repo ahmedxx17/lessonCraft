@@ -409,3 +409,30 @@
   background: transparent;
   border: 0;
 }
+
+@page lesson-outline {
+  margin: 15mm;
+}
+
+@media print {
+  .app:has([data-print-outline]) {
+    min-height: 0;
+    background: white;
+    page: lesson-outline;
+  }
+
+  .app:has([data-print-outline]) > :not(.workspace),
+  .app:has([data-print-outline]) .workspace > :not(.main) {
+    display: none;
+  }
+
+  .app:has([data-print-outline]) .workspace,
+  .app:has([data-print-outline]) .main {
+    display: block;
+    width: auto;
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+  }
+}

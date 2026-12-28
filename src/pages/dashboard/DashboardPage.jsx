@@ -99,6 +99,11 @@ function RecentOutlines({ outlines }) {
           </h2>
           <p>A few good ideas to pick up where you left off.</p>
         </div>
+        {outlines.length > 0 && (
+          <Button to="/outlines" size="small" variant="secondary">
+            View all outlines
+          </Button>
+        )}
       </div>
       {outlines.length ? (
         <OutlineTable outlines={outlines.slice(0, recentOutlineLimit)} />

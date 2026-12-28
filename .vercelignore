@@ -1,0 +1,7 @@
+.env
+.env.*
+.cache/
+backups/
+saved-outlines-backup.json
+docs/
+src/data/*_en.json

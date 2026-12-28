@@ -9,7 +9,7 @@ const configSchema = z.object({
   MONGODB_URI: z.string().min(1),
   SESSION_SECRET: z.string().min(32),
   GEMINI_API_KEY: z.string().default(''),
-  GEMINI_MODEL: z.string().min(1).default('gemini-2.5-flash'),
+  GEMINI_MODEL: z.string().min(1).default('gemini-3.5-flash-lite'),
   TRUST_PROXY: z.enum(['true', 'false']).default('false'),
 });
 

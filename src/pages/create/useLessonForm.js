@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { useLocation, useNavigate } from 'react-router-dom';
 
+import { lessonLimits } from '../../../shared/fieldLimits.js';
 import { useWorkspace } from '@/context/useWorkspace';
 import { isLessonComplete } from '@/lib/lesson';
 import { changeSelection, initialSelection, lessonOptions } from './lessonSelection';
@@ -23,13 +24,13 @@ export function useLessonForm() {
     if (selection.subtopics.includes(subtopic)) {
       const remainingSubtopics = selection.subtopics.filter((item) => item !== subtopic);
       updateSelection('subtopics', remainingSubtopics);
-    } else {
+    } else if (selection.subtopics.length < lessonLimits.subtopicCount) {
       updateSelection('subtopics', [...selection.subtopics, subtopic]);
     }
   }
 
   function toggleAllSubtopics() {
-    if (allSelected) {
+    if (allSelected || options.availableSubtopics.length > lessonLimits.subtopicCount) {
       updateSelection('subtopics', []);
     } else {
       updateSelection('subtopics', [...options.availableSubtopics]);

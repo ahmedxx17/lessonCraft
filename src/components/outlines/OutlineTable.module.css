@@ -1,5 +1,9 @@
 .scrollArea {
+  position: relative;
   overflow-x: auto;
+}
+.scrollArea:focus-visible {
+  outline-offset: -3px;
 }
 .table {
   width: 100%;

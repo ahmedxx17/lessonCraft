@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import { useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Copy, Trash2 } from 'lucide-react';
+import { ArrowLeft, Copy, Printer, Trash2 } from 'lucide-react';
 
 import { selectionFromOutline } from '@/lib/lesson';
 import { useWorkspace } from '@/context/useWorkspace';
@@ -39,7 +39,7 @@ export default function OutlinePage() {
 
   return (
     <>
-      <div>
+      <div className={styles.pageHeader}>
         <Button to="/" variant="ghost" size="small" className={styles.back}>
           <ArrowLeft size={14} />
           Back to overview
@@ -48,9 +48,14 @@ export default function OutlinePage() {
           eyebrow="ONE GOOD IDEA, READY TO TEACH"
           title="Your lesson, all laid out."
           description={`Saved to your account on ${formatDate(outline.createdAt)}`}
-        />
+        >
+          <Button variant="secondary" onClick={() => window.print()}>
+            <Printer size={16} aria-hidden="true" />
+            Print / Save as PDF
+          </Button>
+        </PageHeading>
       </div>
-      <div className={styles.layout}>
+      <div className={styles.layout} data-print-outline>
         <OutlineDocument outline={outline} />
         <aside className={styles.sidebar}>
           <div className={styles.actions}>

@@ -36,6 +36,7 @@ The Vite dev server proxies `/api` to Express, so browser requests stay same-ori
 
 - Email/password registration and login with MongoDB-backed sessions.
 - Per-account teacher preferences and lesson outlines stored in MongoDB.
+- My Outlines library with title, subject, and subtopic search and grade and subject filters.
 - Gemini outline generation through the Express API; the key is never sent to the browser.
 - Outline deletion, responsive navigation, and a getting-started dialog.
 
@@ -70,6 +71,11 @@ server/
 
 `package.json` lists packages and commands; `package-lock.json` records dependency versions. `index.html` is the HTML entry point, and `vite.config.js` configures Vite and the development API proxy.
 
+## Frontend guides
+
+- [Frontend file guide](docs/FRONTEND_GUIDE.md)
+- [React handbook](docs/REACT_HANDBOOK.md)
+
 ## Viva concepts
 
 | Concept              | Example in this project                                                  |
@@ -102,7 +108,7 @@ Create account → Settings → Create outline → Generate and review → Delet
 
 `npm.cmd run build` bundles the frontend into the generated `dist` folder.
 
-`npm.cmd run test:server` runs the server validation tests without requiring MongoDB credentials.
+To check a build in the browser, follow the demo order above.
 
 ## Keeping the code easy to explain
 
@@ -116,4 +122,4 @@ Create account → Settings → Create outline → Generate and review → Delet
 
 ## Saved Outlines backup
 
-The Saved Outlines page has been removed from the active app. Its page, styles, card component, and integration references are preserved in `saved-outlines-backup.json`. The backup contains the original file contents, restoration notes, and content hashes. It is not imported by the app. Shared outline details and the dashboard table remain available.
+My Outlines opens at `/outlines` and lists the current account’s saved lessons. The previous Saved Outlines implementation is preserved in a local recovery copy at `backups/saved-outlines-backup.json`.

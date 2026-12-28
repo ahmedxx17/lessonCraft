@@ -6,7 +6,8 @@ import { config } from '../config.js';
 import { requireAuth } from '../middleware/security.js';
 import { Outline } from '../models/Outline.js';
 import { publicOutline } from '../publicData.js';
-import { generatedOutlineSchema, generationInputSchema, parseBody } from '../validation.js';
+import { lessonResponseSchema, parseLesson } from '../lessonContent.js';
+import { generationInputSchema, parseBody } from '../validation.js';
 
 const router = express.Router();
 const generationLimiter = rateLimit({
@@ -36,8 +37,10 @@ function makePrompt(selection) {
     `Subtopics: ${JSON.stringify(selection.subtopics)}`,
     `Duration in minutes: ${selection.duration}`,
     `Teacher notes: ${JSON.stringify(selection.instructions)}`,
-    'Return fields: title, grade, subject, subtopics, duration, instructions, objectives, materials, sections, assessment, homework.',
-    'Each section needs title, minutes, and content. Section minutes must add up to the requested duration.',
+    'Return only objectives, materials, sections, assessment and homework. Do not repeat the lesson settings.',
+    'Use short strings for each objective, material and assessment question. Homework is one string.',
+    'Plan 3 to 8 sections with a title, integer minutes and concise teaching content.',
+    `Check that section minutes add up to exactly ${selection.duration} before returning the lesson.`,
   ].join('\n');
 }
 
@@ -49,30 +52,44 @@ router.post('/generate', requireAuth, generationLimiter, async (request, respons
   if (!gemini) return response.status(503).json({ error: 'Lesson generation is not configured.' });
 
   let generatedData;
+  let stage = 'Gemini request';
   try {
     const result = await gemini.models.generateContent({
       model: config.GEMINI_MODEL,
       contents: makePrompt(selection),
-      config: { responseMimeType: 'application/json' },
+      config: { responseMimeType: 'application/json', responseJsonSchema: lessonResponseSchema },
     });
-    generatedData = JSON.parse(result.text ?? '');
-  } catch {
+    stage = 'reading Gemini response';
+    const text = result.text ?? '';
+    stage = text.trim() ? 'invalid JSON' : 'empty response';
+    generatedData = JSON.parse(text);
+  } catch (error) {
+    if (config.NODE_ENV === 'development') {
+      const status = Number.isInteger(error?.status) ? error.status : 'n/a';
+      const code = error?.cause?.code ?? error?.code;
+      const reason = ['API_KEY_INVALID', 'API_KEY_EXPIRED', 'RESOURCE_EXHAUSTED',
+        'PERMISSION_DENIED', 'NOT_FOUND', 'UNAVAILABLE', 'INVALID_ARGUMENT']
+        .find((value) => error?.message?.includes(value));
+      const network = ['ENOTFOUND', 'ETIMEDOUT', 'ECONNRESET', 'ECONNREFUSED',
+        'EACCES', 'EAI_AGAIN', 'UND_ERR_CONNECT_TIMEOUT'].includes(code) ? code : undefined;
+      console.warn(`[generation] ${stage} | status=${status} | reason=${reason ?? network ?? 'unknown'}`);
+    }
     return response.status(502).json({ error: 'The outline could not be generated. Try again.' });
   }
 
-  const parsedOutline = generatedOutlineSchema.safeParse(generatedData);
+  const parsedOutline = parseLesson(selection, generatedData);
   if (!parsedOutline.success) {
+    if (config.NODE_ENV === 'development') {
+      const issues = parsedOutline.error.issues.slice(0, 5).map(
+        ({ path, code }) => `${path.join('.') || 'outline'} (${code})`,
+      );
+      console.warn('[generation] Validation failed:', issues.join(', '));
+    }
     return response.status(502).json({ error: 'The generated outline did not pass validation.' });
   }
 
   const outlineData = {
     ...parsedOutline.data,
-    title: selection.topic,
-    grade: selection.grade,
-    subject: selection.subject,
-    subtopics: selection.subtopics,
-    duration: Number(selection.duration),
-    instructions: selection.instructions,
     owner: request.session.userId,
   };
   const sectionMinutes = outlineData.sections.reduce((total, section) => total + section.minutes, 0);

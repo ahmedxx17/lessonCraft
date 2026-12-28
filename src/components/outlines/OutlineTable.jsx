@@ -44,7 +44,7 @@ function OutlineRow({ outline }) {
 
 export default function OutlineTable({ outlines }) {
   return (
-    <div className={styles.scrollArea}>
+    <div className={styles.scrollArea} role="region" aria-label="Outline table" tabIndex={0}>
       <table className={styles.table}>
         <thead>
           <tr>

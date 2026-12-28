@@ -1,5 +1,7 @@
 import { useState } from 'react';
 
+import { registrationPasswordMinLength } from '../../shared/fieldLimits.js';
+
 import { BookOpen, LogIn, UserPlus } from 'lucide-react';
 
 import { Button } from '@/components/ui';
@@ -71,13 +73,13 @@ export default function AuthPage({ connectionError = '', onRetry, initializing =
             id="auth-password"
             type="password"
             autoComplete={isRegistering ? 'new-password' : 'current-password'}
-            minLength={isRegistering ? 12 : 1}
+            minLength={isRegistering ? registrationPasswordMinLength : 1}
             maxLength={72}
             required
             value={password}
             onChange={(event) => setPassword(event.target.value)}
           />
-          {isRegistering && <p className={styles.hint}>Use at least 12 characters.</p>}
+          {isRegistering && <p className={styles.hint}>Use at least {registrationPasswordMinLength} characters.</p>}
           <Button type="submit" disabled={pending} className={styles.submit}>
             {isRegistering ? <UserPlus size={16} /> : <LogIn size={16} />}
             {pending ? 'Please wait…' : isRegistering ? 'Create account' : 'Sign in'}

@@ -15,6 +15,7 @@ function getPageLabel(pathname) {
   if (pathname === '/') return 'Overview';
   if (pathname === '/create') return 'Create outline';
   if (pathname === '/settings') return 'Settings';
+  if (pathname === '/outlines' || pathname === '/outlines/') return 'My Outlines';
   if (pathname.startsWith('/outlines/')) return 'Outline details';
   return 'Page not found';
 }

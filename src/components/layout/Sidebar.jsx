@@ -1,6 +1,6 @@
 import { Link, NavLink } from 'react-router-dom';
 import {
-  ArrowUpRight, BookOpen, ChevronRight, CircleHelp, LayoutDashboard, Leaf, LogOut, Plus, Settings,
+  ArrowUpRight, BookOpen, ChevronRight, CircleHelp, Files, LayoutDashboard, Leaf, LogOut, Plus, Settings,
 } from 'lucide-react';
 
 import styles from './AppLayout.module.css';
@@ -8,6 +8,7 @@ import styles from './AppLayout.module.css';
 const navigation = [
   { to: '/', label: 'Overview', icon: LayoutDashboard },
   { to: '/create', label: 'Create outline', icon: Plus },
+  { to: '/outlines', label: 'My Outlines', icon: Files },
 ];
 
 function navigationClass({ isActive }) {

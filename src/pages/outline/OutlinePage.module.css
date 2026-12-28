@@ -98,3 +98,15 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media print {
+  .pageHeader,
+  .sidebar,
+  .layout ~ dialog {
+    display: none;
+  }
+
+  .layout {
+    display: block;
+  }
+}

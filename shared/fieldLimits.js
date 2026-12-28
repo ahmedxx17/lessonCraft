@@ -1,3 +1,5 @@
+export const registrationPasswordMinLength = 8;
+
 export const profileLimits = {
   name: 80,
   school: 120,

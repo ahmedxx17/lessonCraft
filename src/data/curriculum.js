@@ -1,4 +1,6 @@
-export const curriculum = {
+import { textbookChoices } from './textbookChoices.js';
+
+const sampleCurriculum = {
   9: {
     Biology: {
       'Cell structure and function': [
@@ -108,6 +110,17 @@ export const curriculum = {
     },
   },
 };
+
+// Keep existing choices available for outlines saved before the textbook titles were added.
+export const curriculum = Object.fromEntries(
+  Object.entries(sampleCurriculum).map(([grade, subjects]) => [
+    grade,
+    Object.fromEntries(Object.entries(subjects).map(([subject, topics]) => [
+      subject,
+      { ...textbookChoices[grade]?.[subject], ...topics },
+    ])),
+  ]),
+);
 
 export const subjectColors = {
   Biology: 'green',

@@ -1,3 +1,5 @@
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import rateLimit from 'express-rate-limit';
 import helmet from 'helmet';
@@ -32,6 +34,15 @@ app.use('/api/auth', authRouter);
 app.use('/api', workspaceRouter);
 app.use('/api', generationRouter);
 app.use('/api', (_request, response) => response.status(404).json({ error: 'Not found.' }));
+
+if (config.isProduction) {
+  const distDirectory = fileURLToPath(new URL('../dist/', import.meta.url));
+  app.use(express.static(distDirectory));
+  app.get('/{*path}', (request, response, next) => {
+    if (request.path.includes('.') || !request.accepts('html')) return next();
+    return response.sendFile(join(distDirectory, 'index.html'));
+  });
+}
 
 app.use((error, _request, response, _next) => {
   if (response.headersSent) return;

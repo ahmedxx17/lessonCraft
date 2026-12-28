@@ -1,11 +1,14 @@
+import { lessonLimits } from '../../../shared/fieldLimits.js';
+
 import styles from './CreateOutlinePage.module.css';
 
-function SubtopicCheckbox({ subtopic, selected, toggleSubtopic }) {
+function SubtopicCheckbox({ subtopic, selected, limitReached, toggleSubtopic }) {
   return (
     <label className={selected ? styles.selectedSubtopic : ''}>
       <input
         type="checkbox"
         checked={selected}
+        disabled={limitReached && !selected}
         onChange={() => toggleSubtopic(subtopic)}
       />
       <span>{subtopic}</span>
@@ -20,6 +23,9 @@ export default function SubtopicSelector({
   toggleSubtopic,
   toggleAllSubtopics,
 }) {
+  const canSelectAll = availableSubtopics.length <= lessonLimits.subtopicCount;
+  const limitReached = selection.subtopics.length >= lessonLimits.subtopicCount;
+
   return (
     <fieldset className={styles.subtopics}>
       <legend>
@@ -31,10 +37,14 @@ export default function SubtopicSelector({
       {availableSubtopics.length ? (
         <>
           <div className={styles.selectAll}>
-            <span>What would you like to cover?</span>
-            <button type="button" onClick={toggleAllSubtopics}>
-              {allSelected ? 'Clear all' : 'Select all'}
-            </button>
+            <span>
+              {canSelectAll ? 'What would you like to cover?' : `Choose up to ${lessonLimits.subtopicCount} subtopics.`}
+            </span>
+            {(canSelectAll || selection.subtopics.length > 0) && (
+              <button type="button" onClick={toggleAllSubtopics}>
+                {allSelected || !canSelectAll ? 'Clear all' : 'Select all'}
+              </button>
+            )}
           </div>
           <div className={styles.checkboxes}>
             {availableSubtopics.map((subtopic) => (
@@ -42,6 +52,7 @@ export default function SubtopicSelector({
                 key={subtopic}
                 subtopic={subtopic}
                 selected={selection.subtopics.includes(subtopic)}
+                limitReached={limitReached}
                 toggleSubtopic={toggleSubtopic}
               />
             ))}

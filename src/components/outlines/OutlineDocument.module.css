@@ -173,3 +173,97 @@
     font-size: 7px;
   }
 }
+
+@media print {
+  .document {
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    color: #161a17;
+    overflow-wrap: anywhere;
+  }
+
+  .header {
+    padding-bottom: 12pt;
+    break-inside: avoid;
+  }
+
+  .header h2 {
+    color: inherit;
+    font-size: 23pt;
+  }
+
+  .eyebrow,
+  .sampleNote,
+  .meta > span,
+  .meta > span:not(:first-child),
+  .section h3 > span,
+  .section p,
+  .section li,
+  .section li::marker,
+  .materials > span,
+  .stepNumber,
+  .stepTitle > span,
+  .teacherNotes h3,
+  .teacherNotes p {
+    color: inherit;
+  }
+
+  .meta > span,
+  .materials > span,
+  .stepNumber,
+  .teacherNotes {
+    background: transparent;
+  }
+
+  .section {
+    padding-block: 12pt;
+  }
+
+  .section h3,
+  .teacherNotes h3 {
+    break-after: avoid;
+  }
+
+  .section ul,
+  .section ol,
+  .timeline {
+    display: block;
+  }
+
+  .section li + li {
+    margin-top: 4pt;
+  }
+
+  .section p,
+  .section li,
+  .teacherNotes p {
+    font-size: 11pt;
+    line-height: 1.5;
+    orphans: 3;
+    widows: 3;
+  }
+
+  .timeline {
+    margin-top: 10pt;
+  }
+
+  .step {
+    grid-template-columns: 16pt minmax(0, 1fr);
+    break-inside: avoid;
+  }
+
+  .step + .step {
+    margin-top: 12pt;
+  }
+
+  .teacherNotes {
+    margin-top: 14pt;
+    padding: 0;
+  }
+
+  .footer {
+    display: none;
+  }
+}
