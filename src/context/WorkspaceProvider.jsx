@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import { authService } from '@/lib/authService';
 import { workspaceService } from '@/lib/workspaceService';
@@ -14,6 +15,7 @@ const defaultProfile = {
 };
 
 export function WorkspaceProvider({ children }) {
+  const navigate = useNavigate();
   const [outlines, setOutlines] = useState([]);
   const [user, setUser] = useState(null);
   const profile = user?.profile ?? defaultProfile;
@@ -76,6 +78,7 @@ export function WorkspaceProvider({ children }) {
       resetWorkspace();
       setStatus('unauthenticated');
       showToast('You have signed out.');
+      navigate('/', { replace: true });
       return true;
     } catch {
       showToast('Could not sign out. Check your connection and try again.', 'error');
